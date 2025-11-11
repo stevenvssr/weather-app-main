@@ -1,0 +1,552 @@
+/* --- Global Styles and Variables --- */
+:root {
+  --primary-bg: #0d1226; /* Deep blue/black background */
+  --card-bg-light: #202641; /* For the sidebar/hourly list items */
+  --card-bg-dark: #374176; /* For the main weather box (gradient base) */
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --accent-blue: #5c62ed;
+  --accent-orange: #ff9900;
+  --spacing: 1.5rem;
+}
+
+body {
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.weather-app {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: var(--spacing);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0.5rem 0;
+}
+
+/* --- Header and Search Bar --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  margin-bottom: 0.5rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  color: var(--accent-orange);
+}
+
+/* NEW: Section containing the Title and Search Bar */
+.search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+
+  /* FINAL FIX: Center the title and the search form */
+  align-items: center;
+  text-align: center;
+}
+
+/* NEW: Style for the large title */
+.search-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* UPDATED: Search Form is now centered and width-constrained */
+.search-form {
+  display: flex;
+  gap: 10px;
+  /* Constrain max width for a cleaner, centered look */
+  max-width: 600px;
+  width: 100%;
+}
+
+.search-form input {
+  background-color: var(--card-bg-light);
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.search-form button {
+  background-color: var(--accent-blue);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* --- Units Dropdown Styles --- */
+.units-dropdown {
+  position: relative;
+  z-index: 10;
+}
+
+.units-toggle {
+  background-color: var(--card-bg-light);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.units-toggle span {
+  font-size: 1.2em;
+}
+
+.units-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.units-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 5px;
+  background-color: var(--card-bg-light);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  min-width: 150px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.units-option {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background-color 0.15s;
+  font-size: 0.9rem;
+}
+
+.units-option:hover {
+  background-color: var(--accent-blue);
+}
+
+.units-option.active {
+  background-color: var(--accent-blue);
+  font-weight: bold;
+}
+
+/* --- Main Layout Structure (Grid) --- */
+.content-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing);
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+.right-panel {
+  background-color: var(--card-bg-light);
+  border-radius: 12px;
+  padding: var(--spacing);
+}
+
+/* --- Current Weather Box (Gradient Card) --- */
+.current-weather-box {
+  background-image: url("/assets/bg-today-large.svg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 16px;
+  padding: 4rem;
+  color: var(--text-primary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+  /* Two-column layout */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* Left Column: Location Info */
+.location-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex-grow: 1;
+}
+
+.current-weather-box h2 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.current-weather-box p {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+/* Right Column: Icon and Temp */
+.temp-display {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.temp-display .icon {
+  font-size: 4rem;
+  margin-right: 15px;
+}
+
+.temp-display .temperature {
+  font-size: 6rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Sizing for the Main Current Weather Image */
+.temp-display .icon img {
+  width: 120px;
+  height: 120px;
+}
+
+/* --- Details Grid --- */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.detail-item {
+  background-color: var(--card-bg-light);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.detail-item p {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.detail-item strong {
+  font-size: 1.5rem;
+  font-weight: 500;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* --- Hourly Forecast (Right Panel) --- */
+.hourly-forecast-container {
+  padding: 0;
+}
+
+/* NEW: Hourly Header Styling (Title and Dropdown) */
+.hourly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.hourly-forecast-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* Day Dropdown Styles */
+.day-dropdown {
+  position: relative;
+  z-index: 10;
+  width: auto;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.day-toggle {
+  background-color: var(--card-bg-dark);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 120px;
+}
+
+.day-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.day-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: auto;
+  margin-top: 5px;
+  background-color: var(--card-bg-light);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  min-width: 140px;
+  width: max-content;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.day-option {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background-color 0.15s;
+  font-size: 0.9rem;
+}
+
+.day-option:hover {
+  background-color: var(--accent-blue);
+}
+
+.day-option.active {
+  background-color: var(--accent-blue);
+  font-weight: bold;
+}
+
+/* Hourly Item List */
+.hourly-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  background-color: var(--primary-bg);
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  cursor: default;
+}
+
+/* Grouping Icon and Time on the left */
+.hourly-item .icon-time-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hourly-item .time {
+  font-weight: 500;
+}
+
+.hourly-item .icon {
+  font-size: 1.25rem;
+}
+
+/* Sizing for the Hourly Forecast Images */
+.hourly-item .icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.hourly-item .temperature {
+  font-weight: bold;
+}
+
+/* --- Daily Forecast (Bottom Row) --- */
+.daily-forecast-container {
+  padding: 1.5rem;
+  background-color: transparent;
+  border-radius: 16px;
+}
+
+.daily-forecast-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+/* Wrapper for Individual Cards */
+.daily-cards-wrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Individual Card Styling */
+.daily-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1rem 0.5rem;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+
+  background-color: var(--card-bg-dark);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.daily-card .day {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.daily-card .icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Sizing for the Daily Forecast Images */
+.daily-card .icon img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Temperature range container (Horizontal: Max on Left, Min on Right) */
+.daily-card .temp-range {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 80px;
+  margin-top: 0.5rem;
+  padding: 0 5px;
+}
+
+.daily-card .temp-max {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.daily-card .temp-min {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* --- Media Queries for Mobile/Tablet Layout --- */
+@media (max-width: 768px) {
+  /* ... existing global and layout adjustments ... */
+
+  .content-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .right-panel {
+    order: 3;
+  }
+
+  .left-panel {
+    order: 2;
+    gap: 1.5rem;
+  }
+
+  .search-form {
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+
+  .search-form input {
+    width: 89%;
+  }
+
+  /* 🛑 FORCEFUL FIX: Ensures the button is the same width as the input */
+  .search-form button {
+    /* Set width explicitly */
+    width: 100%;
+    /* Ensure Flexbox properties allow it to take full space */
+    flex-basis: 100%;
+    flex-grow: 1;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  /* Today's Weather Box Stacking */
+  .current-weather-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    height: auto;
+  }
+
+  .location-info {
+    order: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .temp-display {
+    order: 2;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .temp-display .icon {
+    margin-right: 0;
+  }
+
+  .temp-display .temperature {
+    font-size: 5rem;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .daily-cards-wrapper {
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 10px 5px;
+  }
+
+  .daily-card {
+    flex: 0 0 calc(33% - 5px);
+    padding: 0.75rem 0.25rem;
+  }
+
+  .right-panel {
+    order: 3;
+  }
+
+  .left-panel {
+    order: 2;
+    gap: 1.5rem;
+  }
+}
